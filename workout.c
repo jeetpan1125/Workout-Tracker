@@ -12,7 +12,7 @@ struct node
     int sets;
     int reps;
     int weight;
-    char date[12];
+    char date[50];
     Node* next;
 };
 
@@ -33,7 +33,7 @@ WORKOUT workout_init_default(void)
 }
 
 void add_workout(WORKOUT hWorkout, const char* name, int sets, int reps, int weight, const char* date)
-{
+{ // creates a new node and adds it to the front of the list whenver the user adds a workout. 
     Workout* pWorkout = (Workout*)hWorkout;
     Node* pNewNode = (Node*)malloc(sizeof(Node));
     if (pNewNode == NULL)
@@ -41,22 +41,22 @@ void add_workout(WORKOUT hWorkout, const char* name, int sets, int reps, int wei
         printf("Memory allocation failed for new workout.\n");
         exit(1);
     }
-    strncpy(pNewNode->name, name, 49);
+    strncpy(pNewNode->name, name, 49); // as it is 0-49 indexes, which is 50 characters total. 
     pNewNode->name[49] = '\0';
     
     pNewNode->sets = sets; 
     pNewNode->reps = reps;
     pNewNode->weight = weight;
     
-    strncpy(pNewNode->date, date, 11); 
-    pNewNode->date[11] = '\0'; 
+    strncpy(pNewNode->date, date, 49); 
+    pNewNode->date[49] = '\0'; 
     
     pNewNode->next = pWorkout->head;
     pWorkout->head = pNewNode;
 }
 
 void delete_workout(WORKOUT hWorkout, const char* name)
-{
+{ // goes through the list and deletes the node with the matching name. 
     Workout* pWorkout = (Workout*)hWorkout;
     Node* current = pWorkout->head;
     Node* previous = NULL;
@@ -84,7 +84,7 @@ void delete_workout(WORKOUT hWorkout, const char* name)
 }
 
 void edit_workout(WORKOUT hWorkout, const char* name)
-{
+{ // goes through the list and finds the node with the matching name and prompts the user to edit. 
     Workout* pWorkout = (Workout*)hWorkout;
     Node* temp = pWorkout->head;
 
@@ -119,7 +119,7 @@ void edit_workout(WORKOUT hWorkout, const char* name)
 }
 
 void display_workout(WORKOUT hWorkout)
-{
+{ // goes throught the list and displays all workouts in the order they were added. 
     Workout* pWorkout = (Workout*)hWorkout;
     Node* temp = pWorkout->head;
 
@@ -138,11 +138,11 @@ void display_workout(WORKOUT hWorkout)
 }
 
 void workout_save_to_file(WORKOUT hWorkout, const char* filename)
-{
+{ // goes through the list and saves all workouts to a .txt file
     Workout* pWorkout = (Workout*)hWorkout;
     Node* temp = pWorkout->head;
 
-    FILE* fp = fopen(filename, "a");  
+    FILE* fp = fopen(filename, "a"); // opens in append mode to not erase previous enteries.
     if (fp == NULL)
     {
         printf("Failed to open file for saving.\n");
@@ -160,7 +160,7 @@ void workout_save_to_file(WORKOUT hWorkout, const char* filename)
 }
 
 void workout_destroy(WORKOUT* phWorkout)
-{
+{ // goes through the list and frees all the nodes and then frees the workout structure itself.
     if (phWorkout == NULL || *phWorkout == NULL) return;
     
     Workout* pWorkout = (Workout*)*phWorkout;

@@ -1,7 +1,7 @@
 #ifndef WORKOUT_H
 #define WORKOUT_H
 
-typedef void* WORKOUT;
+typedef void* WORKOUT; // the opaque object pointer to the workout structure. 
 
 WORKOUT workout_init_default(void);
 

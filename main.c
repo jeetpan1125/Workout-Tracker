@@ -1,3 +1,9 @@
+/* Created by Jeet Panchal, a workout tracker program that allows users to log their
+workouts, view their workout history, and save their workout data to a file.
+The program uses a simple menu-driven interface to interact with the user and provides options to add, delete, edit, and display workouts. 
+The workout data is stored in a dynamic array of structures, and the program ensures proper memory management by freeing allocated memory when it is no longer needed.*/ 
+// Also uploads the workout data to a file named "workout.txt" when the user chooses to save and exit.
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -41,7 +47,7 @@ int main(int argc, char* argv[]) {
             case 1:
                 printf("Exercise Name: ");
                 fgets(name, 50, stdin);
-                name[strcspn(name, "\n")] = 0; 
+                name[strcspn(name, "\n")] = 0; // finds trailing new line and replaces it with null terminator
 
                 printf("Sets: ");
                 scanf("%d", &sets);
@@ -51,9 +57,9 @@ int main(int argc, char* argv[]) {
                 scanf("%d", &weight);
                 clear_buffer();
 
-                printf("Date (MM/DD/YYYY): ");
-                fgets(date, 12, stdin);
-                date[strcspn(date, "\n")] = 0;
+                printf("Date: ");
+                fgets(date, 50, stdin);
+                date[strcspn(date, "\n")] = 0; //finds trailing new line and replaces it with null terminator
 
                 add_workout(myTracker, name, sets, reps, weight, date);
                 printf("Added\n");
