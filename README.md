@@ -2,16 +2,26 @@
 A command-line workout logging application written in C. The program allows you to add, edit, delete, and display workouts, and saves your workout history to a file.
 
 ## Features
-- Add workouts with name, sets, reps, weight, and date
-- Delete or edit existing workouts
-- Display all logged workouts
-- Saves workout history to "workout.txt" on exit, preserving all past sessions
+- Add workouts with name, sets, reps, weight, and date, edit them, delete, view them.
+- Saves workout history to "workout.txt" on exit, preserving all past sessions.
+- Built using linked lists structure and opaque handle pattern (void*).
 
-## How to Run
-1. Open the project in VS Code
-2. Compile with gcc main.c workout.c -o workout_tracker
-3. Run with ./workout_tracker
-4. Follow the prompts
+## Clone or Download the Project
+Open your terminal and run: 
+```bash 
+git clone https://github.com/jeetpan1125/Workout-Tracker.git
+cd Workout-Tracker
+```
+
+## How to Run (in terminal)
+1. Compile the Program
+```bash
+gcc *.c -o tracker
+```
+2. Run the Program
+```bash 
+./tracker
+```
 
 ## Files
 - main.c – main program and user interface
